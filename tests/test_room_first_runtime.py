@@ -142,6 +142,17 @@ class RoomFirstRuntimeTest(unittest.TestCase):
             object.__setattr__(server.settings, "analytics_path", original_path)
             object.__setattr__(server.settings, "analytics_access_code", original_code)
 
+    def test_guide_blueprint_keeps_public_page_routes(self):
+        client = server.app.test_client()
+
+        for path in (
+            "/how-it-works",
+            "/how-it-works/dvizh-duel",
+            "/how-it-works/flash-question",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(client.get(path).status_code, 200)
+
     def test_presence_uses_heartbeat_and_not_just_left_at(self):
         host = server.app.test_client()
         host.post("/rooms")

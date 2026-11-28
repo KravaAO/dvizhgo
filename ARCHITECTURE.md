@@ -4,7 +4,7 @@
 
 - `app.py` — 8-рядковий сумісний WSGI-вхід; він не містить маршрутів, SQL або бізнес-правил.
 - `quiz_app/bootstrap.py` — composition root: створює Flask і Socket.IO та підключає URL-контролери.
-- `quiz_app/routes.py` — перехідний HTTP-adapter для наявних URL. Нові контролери мають розміщуватися в тематичних Blueprint-модулях, а не тут.
+- `quiz_app/routes.py` — перехідний HTTP-adapter для решти наявних URL. Публічний гайд (`guide.py`) і Малювалка (`drawing.py`) винесені в Blueprint-контролери; нові контролери мають розміщуватися в тематичних Blueprint-модулях, а не тут.
 - `quiz_app/config.py` — конфігурація лише через змінні середовища.
 - `quiz_app/database.py` — єдиний адаптер до SQLite та PostgreSQL, ініціалізація схеми й різниця між `?` та `%s` у SQL.
 - `quiz_app/services/quiz_content.py` — завантаження, валідація та безпечне подання питань.

@@ -11,7 +11,7 @@
 <body class="dv-menu">
 {% if error %}<span data-toast-message="{{ error }}" data-toast-type="error"></span>{% endif %}
 <div class="dv-page">
-    <header class="dv-header"><a class="dv-logo" href="{{ url_for('index') }}" aria-label="DvizhGO — головна"><img class="dv-brand-image" src="{{ url_for('static', filename='images/gologo.png') }}" alt="DvizhGO"></a><nav><a href="{{ url_for('index') }}" aria-current="page">Головна</a><a href="{{ url_for('how_it_works') }}">Як це працює</a></nav><div class="dv-live">● LIVE</div></header>
+    <header class="dv-header"><a class="dv-logo" href="{{ url_for('index') }}" aria-label="DvizhGO — головна"><img class="dv-brand-image" src="{{ url_for('static', filename='images/gologo.png') }}" alt="DvizhGO"></a><nav><a href="{{ url_for('index') }}" aria-current="page">Головна</a><a href="{{ url_for('guide.how_it_works') }}">Як це працює</a></nav><div class="dv-live">● LIVE</div></header>
     <main class="dv-main">
         <section class="dv-visual" aria-label="DvizhGO"><div class="dv-logo-transition"><img src="{{ url_for('static', filename='images/gologo.png') }}" alt="DvizhGO"></div></section>
         <section class="dv-actions">
@@ -26,7 +26,7 @@
             </button>
         </section>
     </main>
-    <footer class="dv-footer">DvizhGO · live rooms <a href="{{ url_for('how_it_works') }}">Гайд для room host →</a></footer>
+    <footer class="dv-footer">DvizhGO · live rooms <a href="{{ url_for('guide.how_it_works') }}">Гайд для room host →</a></footer>
 </div>
 <aside id="accessPanel" class="dv-access-panel" aria-hidden="true">
     <div class="dv-panel-top"><span id="panelKicker" class="dv-micro">PARTICIPANT ACCESS</span><button id="closeAccess" class="dv-icon" type="button">×</button></div>
