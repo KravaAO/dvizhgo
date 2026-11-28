@@ -12,7 +12,7 @@
 <div class="dv-page">
     <header class="dv-header">
         <a class="dv-logo" href="{{ url_for('index') }}" aria-label="DvizhGO · головна"><img class="dv-brand-image" src="{{ url_for('static', filename='images/gologo.png') }}" alt="DvizhGO"></a>
-        <nav><a href="{{ url_for('index') }}">Головна</a><a href="{{ url_for('how_it_works') }}">Як це працює</a></nav>
+        <nav><a href="{{ url_for('index') }}">Головна</a><a href="{{ url_for('guide.how_it_works') }}">Як це працює</a></nav>
         <a class="dv-guide-header-cta" href="{{ url_for('index') }}">Створити кімнату →</a>
     </header>
 
@@ -33,7 +33,7 @@
             </ol>
         </section>
 
-        <section class="dv-mode-notice"><p class="dv-micro">ВАЖЛИВО</p><p>{{ mode.notice }}</p><a href="{{ url_for('how_it_works') }}">← Повернутися до гайду room host</a></section>
+        <section class="dv-mode-notice"><p class="dv-micro">ВАЖЛИВО</p><p>{{ mode.notice }}</p><a href="{{ url_for('guide.how_it_works') }}">← Повернутися до гайду room host</a></section>
     </main>
     <footer class="dv-footer">DvizhGO · live rooms <a href="{{ url_for('index') }}">Створити кімнату →</a></footer>
 </div>

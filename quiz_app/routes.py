@@ -10,7 +10,7 @@ from flask import (
     request, session, url_for
 )
 from flask_socketio import SocketIO, join_room as join_socket_room
-from quiz_app import drawing
+from quiz_app import drawing, guide
 from quiz_app.bootstrap import app, socketio
 from quiz_app.config import settings
 from quiz_app.database import connect_database, initialize_database
@@ -650,58 +650,6 @@ def analytics_logout():
         return "Not found", 404
     session.pop("analytics_authorized", None)
     return redirect(url_for("analytics_dashboard"))
-
-
-@app.get("/how-it-works")
-def how_it_works():
-    """Public onboarding guide; it deliberately contains no room data."""
-    return render_template(
-        "how_it_works.html", guide_video_available=(BASE_DIR / "static/video/dvizhgo-guide.mp4").is_file(),
-    )
-
-
-@app.get("/how-it-works/dvizh-duel")
-def dvizh_duel_info():
-    return render_template(
-        "activity_mode.html",
-        mode={
-            "slug": "duel",
-            "eyebrow": "EXTRA ACTIVITY / × 2 PLAYERS",
-            "name": "ДВИЖ-ДУЕЛЬ",
-            "headline": "Два гравці.<br>Один <span>виклик.</span>",
-            "intro": "Коротка жива пауза в квізі: система випадково обирає двох активних учасників, а група обирає відповідь, яка їй сподобалась найбільше.",
-            "when": "Коли енергія падає, хочеться залучити тих, хто менше говорив, або швидко перезавантажити увагу групи.",
-            "steps": [
-                ("01", "Сформулюйте виклик", "Напишіть коротке відкрите завдання для двох учасників."),
-                ("02", "DvizhGO обере двох", "Квіз стане на паузу, а система випадково обере двох активних людей."),
-                ("03", "Відповіді та голосування", "Двоє відповідають, а решта групи обирає відповідь, яка їм подобається."),
-                ("04", "Повернення до квіза", "Завершіть режим — усі автоматично продовжать свій поточний квіз."),
-            ],
-            "notice": "Для запуску потрібно щонайменше двоє активних учасників.",
-        },
-    )
-
-
-@app.get("/how-it-works/flash-question")
-def flash_question_info():
-    return render_template(
-        "activity_mode.html",
-        mode={
-            "slug": "flash",
-            "eyebrow": "EXTRA ACTIVITY / ALL PLAY",
-            "name": "FLASH QUESTION",
-            "headline": "Одне питання.<br><span>Уся</span> кімната.",
-            "intro": "Швидке питання з трьома варіантами відповіді для всіх учасників одночасно. Це короткий спосіб перевірити увагу або змінити ритм заняття.",
-            "when": "Коли потрібна швидка перевірка розуміння, розігрів перед наступною темою або спільний момент для всієї групи.",
-            "steps": [
-                ("01", "Додайте питання", "Вкажіть питання, три варіанти та правильну відповідь."),
-                ("02", "Оберіть час", "Встановіть від 10 секунд до 3 хвилин на відповідь."),
-                ("03", "Усі відповідають", "Квіз стане на паузу, а завдання відкриється учасникам одночасно."),
-                ("04", "Квіз продовжується", "Після завершення Flash Question учасники повернуться до свого квіза."),
-            ],
-            "notice": "Найкраще працюють короткі зрозумілі питання, які можна прочитати за кілька секунд.",
-        },
-    )
 
 
 @app.post("/rooms")
@@ -2131,3 +2079,4 @@ if __name__ == "__main__":
 
 
 app.register_blueprint(drawing.bp)
+app.register_blueprint(guide.bp)
